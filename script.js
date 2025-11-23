@@ -1,13 +1,18 @@
+document.getElementById("scoreForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const msg = document.getElementById("msg");
 
-function submitScore() {
-  let a = document.getElementById('a').value;
-  let b = document.getElementById('b').value;
+  const id = this.idmember.value;
+  const skor1 = this.skor1.value;
+  const skor2 = this.skor2.value;
+  const waktu = new Date().toLocaleString("id-ID");
 
-  if(a === '' || b === '') {
-    document.getElementById('result').innerHTML = 'Mohon masukkan skor!';
-    return;
-  }
+  const table = document.getElementById("resultTable").getElementsByTagName("tbody")[0];
+  const row = table.insertRow(0);
+  row.insertCell(0).textContent = id;
+  row.insertCell(1).textContent = `${skor1} - ${skor2}`;
+  row.insertCell(2).textContent = waktu;
 
-  document.getElementById('result').innerHTML =
-    'Tebakan berhasil dikirim: ' + a + ' - ' + b;
-}
+  msg.textContent = "✅ Tebakan berhasil dikirim!";
+  this.reset();
+});
